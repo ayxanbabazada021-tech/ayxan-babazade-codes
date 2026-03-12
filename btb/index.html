@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>BTB Bank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --main-blue: #004b98;
+      --main-yellow: #ffc600;
+      --main-bg: #f6f7fb;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--main-bg);
+      color: #222;
+    }
+    header {
+      background: var(--main-blue);
+      padding: 0;
+      color: #fff;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--main-yellow);
+      text-shadow: 0 1px #fff2;
+    }
+    nav {
+      margin: 0;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 26px;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color .2s;
+      padding-bottom: 5px;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: var(--main-yellow);
+      border-bottom: 2px solid var(--main-yellow);
+    }
+    .banner {
+      background: linear-gradient(90deg, var(--main-blue) 60%, #0088cc 100%);
+      color: #fff;
+      text-align: left;
+      padding: 60px 5% 48px 5%;
+    }
+    .banner h1 {
+      font-size: 2.3rem;
+      margin: 0 0 16px;
+    }
+    .banner p {
+      font-size: 1.2rem;
+      max-width: 520px;
+      margin: 0 0 25px 0;
+    }
+    .banner button {
+      background: var(--main-yellow);
+      color: #222;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      transition: background .2s;
+    }
+    .banner button:hover {
+      background: #ffd700;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 32px auto 0 auto;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      min-height: 320px;
+    }
+    .services {
+      flex: 2;
+      min-width: 280px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 18px #00336622;
+      padding: 30px;
+    }
+    .services h2 {
+      color: var(--main-blue);
+      font-size: 1.4rem;
+      margin-bottom: 13px;
+    }
+    .service-list {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .service-item {
+      background: var(--main-bg);
+      border-radius: 10px;
+      padding: 20px 18px;
+      min-width: 200px;
+      min-height: 80px;
+      flex: 1;
+      margin-bottom: 18px;
+      border-left: 5px solid var(--main-blue);
+      box-shadow: 0 1px 8px #0001;
+    }
+    .about, .contact {
+      flex: 1;
+      min-width: 260px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 18px #00336622;
+      padding: 30px;
+    }
+    .about h2, .contact h2 {
+      color: var(--main-blue);
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      margin-top: 0;
+    }
+    .contact form label { display: block; margin-bottom: 1px; }
+    .contact input, .contact textarea {
+      width: 100%; margin: 6px 0 13px 0; padding: 8px; font-size: 1rem;
+      border-radius: 7px; border: 1px solid #ddd;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .contact button {
+      padding: 9px 25px;
+      color: #fff;
+      background: var(--main-blue);
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .contact button:hover { background: #003366; }
+    .success { color: green; margin-top:12px;}
+    footer {
+      background: var(--main-blue);
+      color: #fff;
+      text-align: center;
+      padding: 18px 0;
+      margin-top: 38px;
+      font-size: 1rem;
+      letter-spacing: .5px;
+    }
+
+    @media (max-width: 900px) {
+      .container { flex-direction: column; gap:15px;}
+      nav { flex-wrap: wrap; }
+      nav a { margin: 0 14px 0 0; display:inline-block;}
+    }
+    @media (max-width: 600px) {
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .logo { margin-bottom: 10px;}
+      .banner { padding: 35px 4%; }
+      .container { width:97%; padding: 0;}
+      .services, .about, .contact { padding:16px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="logo">BTB Bank</div>
+      <nav>
+        <a href="#" class="active" onclick="showTab('xidmetler', this);return false;">Xidmətlər</a>
+        <a href="#" onclick="showTab('haqqinda', this);return false;">Bank haqqında</a>
+        <a href="#" onclick="showTab('elaqe', this);return false;">Əlaqə</a>
+      </nav>
+    </div>
+    <div class="banner">
+      <h1>Maliyyə ehtiyaclarınız üçün rahat və sürətli həllər!</h1>
+      <p>BTB Bank-da kreditlər və əmanətlər: Gələcəyinizi bizimlə təmin edin. Faizsiz onlayn xidmətlər, müasir bankçılıq, uyğun şərtlər – SƏNİN BANKIN!</p>
+      <button onclick="showTab('elaqe')">Müraciət et</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Xidmətlər -->
+    <div class="services" id="xidmetler">
+      <h2>Əsas xidmətlərimiz:</h2>
+      <ul class="service-list">
+        <li class="service-item">
+          <strong>Kreditlər</strong><br>Korporativ və fərdi kredit məhsulları, ipoteka və nağd kreditlər.
+        </li>
+        <li class="service-item">
+          <strong>Əmanətlər</strong><br>Yüksək faizli müddətli və universal əmanətlər.
+        </li>
+        <li class="service-item">
+          <strong>Kartlar</strong><br>VISA və Mastercard ilə sürətli xidmətlər, onlayn ödənişlər.
+        </li>
+        <li class="service-item">
+          <strong>İnternet-bankçılıq</strong><br>24/7 rahat bank əməliyyatları və onlayn dəstək.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Haqqında -->
+    <div class="about" id="haqqinda" style="display:none;">
+      <h2>Bank haqqında</h2>
+      <p>
+        BTB Bank 2010-cu ildən fəaliyyət göstərir. Müasir bank texnologiyaları, beynəlxalq SWIFT ödənişləri, geniş filial şəbəkəsi və etibarlı xidmət.
+      </p>
+      <p>
+        Bank kodu: <b>3321</b><br>
+        SWIFT: <b>BTBAAZ22</b>
+      </p>
+    </div>
+
+    <!-- Əlaqə -->
+    <div class="contact" id="elaqe" style="display:none;">
+      <h2>Bizə yazın</h2>
+      <form id="contactForm">
+        <label>Adınız:</label>
+        <input type="text" required>
+        <label>Email:</label>
+        <input type="email" required>
+        <label>Mesaj:</label>
+        <textarea rows="3" required></textarea>
+        <button type="submit">Göndər</button>
+      </form>
+      <div class="success" id="formSuccess" style="display:none;">Sorğunuz göndərildi!</div>
+      <div style="margin-top:10px;font-size:14px;">
+        Telefon: <b>(012) 499 88 88</b><br>
+        Email: <b>info@btb.az</b>
+      </div>
+    </div>
+
+  </div>
+  <footer>
+    &copy; 2024 BTB Bank. Bütün hüquqlar qorunur.
+  </footer>
+
+  <script>
+    function showTab(tab, el) {
+      // Tabs
+      document.getElementById('xidmetler').style.display = (tab === 'xidmetler' ? 'block' : 'none');
+      document.getElementById('haqqinda').style.display = (tab === 'haqqinda' ? 'block' : 'none');
+      document.getElementById('elaqe').style.display = (tab === 'elaqe' ? 'block' : 'none');
+      // Nav add active
+      var navs = document.querySelectorAll('nav a');
+      navs.forEach(a=>a.classList.remove('active'));
+      if(el) el.classList.add('active');
+    }
+
+    // Əlaqə formu emulyasiya
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = "block";
+      setTimeout(function(){
+        document.getElementById('formSuccess').style.display = "none";
+        document.getElementById('contactForm').reset();
+      }, 1800);
+    });
+  </script>
+</body>
+</html>

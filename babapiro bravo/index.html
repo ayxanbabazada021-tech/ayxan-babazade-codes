@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Robotzade Elektronika Dükanı</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #F6F9FC; margin: 0; color: #222B45; }
+    header { background: #0F61FF; color: #fff; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; }
+    .logo { font-weight: bold; font-size: 1.5rem; margin-left: 2rem; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+    nav a { color: #fff; text-decoration: none; }
+    .user-info { margin-right: 1rem; }
+    .cart-button { background: #fff; color: #0F61FF; padding: 8px 16px; border-radius: 20px; margin-right: 1rem; font-weight: bold; cursor: pointer; }
+    .hero { background: linear-gradient(90deg,#0F61FF 60%, #00E6F6 100%); color: #fff; text-align: center; padding: 3rem 1rem; }
+    .btn { display: inline-block; padding: 0.7rem 1.5rem; background: #fff; color: #0F61FF; border-radius: 25px; font-weight: bold; text-decoration: none; transition: background 0.2s; }
+    .btn:hover { background: #dbeafe; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    .categories { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+    .categories button { background: #fff; color: #0F61FF; border: 1px solid #0F61FF; border-radius: 18px; padding: 10px 22px; font-weight: 600; cursor: pointer; }
+    .categories button.active { background: #0F61FF; color: #fff; }
+    .categories button:hover { background: #0F61FF; color: #fff; }
+    .product-list { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    .product-card { background: #fff; border-radius: 12px; box-shadow: 0 0 15px #cbd5e1; width: 220px; text-align: center; padding: 1.5rem 1rem; margin-bottom: 2rem; transition: box-shadow 0.2s; position: relative; }
+    .product-card:hover { box-shadow: 0 0 25px #38bdf8; }
+    .product-card img { width: 100px; height: auto; margin-bottom: 1rem; border-radius: 8px;}
+    .product-card h3 { font-size: 1.06rem; margin: 0.5rem 0; }
+    .product-card p { color: #0F61FF; margin: 0.4rem 0 0.7rem 0; font-weight: bold; }
+    .product-card button { background: #0F61FF; color: #fff; border: none; border-radius: 18px; padding: 10px 22px; cursor: pointer; font-weight: 600; transition: background 0.2s; margin-top: 0.3rem;}
+    .product-card button:hover { background: #00E6F6; color: #0F61FF; }
+    .edit-price { position: absolute; top: 10px; right: 10px; background: #00E6F6; color: #0F61FF; border: none; border-radius: 12px; padding: 7px 12px; font-size: 0.9rem; cursor: pointer; display: none;}
+    .product-card.admin .edit-price { display: block;}
+    .modal { display: none; position: fixed; top: 0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.13); justify-content:center; align-items:center; z-index:999;}
+    .modal-content { background: #fff; padding: 2rem; border-radius: 18px; box-shadow:0 0 20px #0f61ff4d; width:350px;}
+    .modal-content input { width: 100%; padding: 8px; margin: 12px 0; border-radius: 6px; border: 1px solid #cbd5e1; }
+    .modal-content button { background: #0F61FF; color: #fff; border: none; border-radius: 12px; padding: 8px 18px; font-weight: bold; margin-top: 10px; }
+    .modal-content button:hover { background: #00E6F6; color: #0F61FF; }
+    .close { float: right; cursor: pointer; color:#0F61FF; font-size:1.2rem;}
+    .cart-modal { display:none; position: fixed; top: 0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.13); justify-content:center; align-items:center; z-index:999;}
+    .cart-content { background: #fff; padding: 2rem; border-radius: 18px; box-shadow:0 0 20px #0f61ff4d; width:370px; max-height:420px; overflow:auto;}
+    .cart-content h3{margin-top:0;}
+    .cart-item {display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #ededed;}
+    .cart-item:last-child{border-bottom:none;}
+    .cart-item img{width:40px;}
+    .cart-item .remove{ color:red; cursor:pointer;}
+    .cart-summary {margin-top:13px; font-weight:bold;}
+    .logout-btn { background: #fff; color: #0F61FF; border: 1px solid #0F61FF; border-radius: 18px; padding: 7px 14px; font-weight: 600; cursor: pointer;}
+    footer { background: #0F61FF; color: #fff; text-align: center; padding: 1rem 0; margin-top: 2rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Robotzade</div>
+    <nav>
+      <ul>
+        <li><a href="#">Ana Səhifə</a></li>
+        <li><a href="#">Motorlar</a></li>
+        <li><a href="#">Sensorlar</a></li>
+        <li><a href="#">Dəstlər</a></li>
+        <li><a href="#">Əlaqə</a></li>
+      </ul>
+    </nav>
+    <div class="user-info" id="userInfo"></div>
+    <div class="cart-button" id="cartBtn">🛒 <span id="cart-count">0</span></div>
+    <button class="logout-btn" id="logoutBtn" style="display:none;">Çıxış</button>
+  </header>
+  <section class="hero">
+    <h1>Elektronika və Robotika Dünyasını Kəşf et!</h1>
+    <p>Sensorlar, motorlar, mikrokontrollerlər və daha çoxu bir ünvanda.</p>
+    <a href="#products" class="btn">Kateqoriyalara Bax</a>
+    <button class="btn" id="loginBtn">Giriş</button>
+  </section>
+  <main id="products">
+    <h2>Populyar Məhsullar</h2>
+    <div class="categories">
+      <button data-cat="All" class="active">Hamısı</button>
+      <button data-cat="Motorlar">Motorlar</button>
+      <button data-cat="Sensorlar">Sensorlar</button>
+      <button data-cat="Dəstlər">Dəstlər</button>
+      <button data-cat="Mikrokontrollerlər">Mikrokontrollerlər</button>
+      <button data-cat="Digər">Digər</button>
+    </div>
+    <div class="product-list" id="productList"></div>
+  </main>
+
+  <!-- Giriş Modalı -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" id="closeLogin">&times;</span>
+      <h3>Giriş</h3>
+      <input type="text" id="username" placeholder="İstifadəçi adı">
+      <input type="password" id="password" placeholder="Parol">
+      <button id="doLogin">Giriş</button>
+      <p id="loginMsg" style="color:red;"></p>
+    </div>
+  </div>
+
+  <!-- Qiymət dəyişmə Modalı -->
+  <div class="modal" id="editPriceModal">
+    <div class="modal-content">
+      <span class="close" id="closeEdit">&times;</span>
+      <h3>Qiyməti dəyiş</h3>
+      <input type="number" id="newPrice" min="0" step="0.01">
+      <button id="savePrice">Yadda saxla</button>
+    </div>
+  </div>
+
+  <!-- Səbət Modalı -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close" id="closeCart">&times;</span>
+      <h3>Səbət</h3>
+      <div id="cartItems"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 Robotzade. Bütün hüquqlar qorunur.</p>
+  </footer>
+
+  <script>
+    // Məhsul bazası (şəkillər real ünvanlarla)
+    let products = [
+      { id: 1, name: 'DC Motor 6V', price: 4.5, cat: 'Motorlar', img:"https://robotzade.az/images/products/dcmotor.jpg" },
+      { id: 2, name: 'Servo Motor SG90', price: 6.2, cat: 'Motorlar', img:"https://robotzade.az/images/products/servo_motor.jpg" },
+      { id: 3, name: 'Stepper Motor 28BYJ-48', price: 9.4, cat: 'Motorlar', img:"https://robotzade.az/images/products/stepper_motor.jpg" },
+      { id: 4, name: 'HC-SR04 Ultrason Sensor', price: 3.0, cat: 'Sensorlar', img:"https://robotzade.az/images/products/ultrason.jpg" },
+      { id: 5, name: 'DHT22 Temperatur Sensor', price: 7.8, cat: 'Sensorlar', img:"https://robotzade.az/images/products/dht22.jpg" },
+      { id: 6, name: 'MQ2 Qaz Sensoru', price: 5.8, cat: 'Sensorlar', img:"https://robotzade.az/images/products/mq2.jpg" },
+      { id: 7, name: 'Arduino UNO R3', price: 19.9, cat: 'Mikrokontrollerlər', img:"https://robotzade.az/images/products/arduino.jpg" },
+      { id: 8, name: 'Raspberry Pi Pico', price: 23, cat: 'Mikrokontrollerlər', img:"https://robotzade.az/images/products/pico.jpg" },
+      { id: 9, name: 'ESP32 WiFi Modul', price: 12.8, cat: 'Mikrokontrollerlər', img:"https://robotzade.az/images/products/esp32.jpg" },
+      { id: 10, name: 'Robot Dəsti 1', price: 45, cat: 'Dəstlər', img:"https://robotzade.az/images/products/set1.jpg" },
+      { id: 11, name: 'Robot Dəsti 2', price: 55, cat: 'Dəstlər', img:"https://robotzade.az/images/products/set2.jpg" },
+      { id: 12, name: 'Breadboard', price: 2.3, cat: 'Digər', img:"https://robotzade.az/images/products/breadboard.jpg" },
+      { id: 13, name: 'Jumper Kabel Dəsti', price: 4.5, cat: 'Digər', img:"https://robotzade.az/images/products/jumper.jpg" }
+    ];
+
+    let isAdmin = false;
+    let currentUser = "";
+    let editingId = null;
+
+    function loadPrices() {
+      let priceMap = JSON.parse(localStorage.getItem("prices")) || {};
+      products.forEach(p => {
+        if(priceMap[p.id] !== undefined) p.price = priceMap[p.id];
+      });
+    }
+    loadPrices();
+
+    function savePrice(id, newPrice) {
+      let priceMap = JSON.parse(localStorage.getItem("prices")) || {};
+      priceMap[id] = newPrice;
+      localStorage.setItem("prices", JSON.stringify(priceMap));
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+    function setCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+    function addToCart(id) {
+      let cart = getCart();
+      let found = cart.find(item => item.id==id);
+      if(found) found.count++;
+      else cart.push({id:id,count:1});
+      setCart(cart);
+    }
+
+    document.querySelectorAll('.categories button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    function renderProducts(cat="All") {
+      loadPrices();
+      let pl = document.getElementById('productList');
+      pl.innerHTML="";
+      let list = cat=="All" ? products : products.filter(p=>p.cat==cat);
+      list.forEach(p=>{
+        let pc=document.createElement('div');
+        pc.className="product-card";
+        if(isAdmin) pc.classList.add("admin");
+        pc.innerHTML=`
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p id="price_${p.id}">Qiymət: ${p.price.toFixed(2)} AZN</p>
+          ${isAdmin ? `<button class="edit-price" data-id="${p.id}">Qiyməti dəyiş</button>` : ""}
+          <button onclick="addToCart(${p.id})">Səbətə at</button>
+        `;
+        pl.appendChild(pc);
+      });
+      if(isAdmin){
+        document.querySelectorAll('.edit-price').forEach(btn=>{
+          btn.addEventListener('click',()=>{
+            editingId = btn.dataset.id;
+            document.getElementById('editPriceModal').style.display="flex";
+            let p = products.find(x=>x.id==editingId);
+            document.getElementById('newPrice').value = p.price;
+          });
+        });
+      }
+    }
+
+    document.getElementById('closeEdit').onclick = function() {
+      document.getElementById('editPriceModal').style.display="none";
+    };
+    document.getElementById('savePrice').onclick = function() {
+      let val = parseFloat(document.getElementById('newPrice').value);
+      if(val>0){
+        let p = products.find(x=>x.id==editingId);
+        p.price = val;
+        savePrice(editingId,val);
+        document.getElementById('editPriceModal').style.display="none";
+        renderProducts(document.querySelector('.categories button.active').dataset.cat);
+      }
+    };
+
+    document.getElementById('loginBtn').onclick = function() {
+      document.getElementById('loginModal').style.display="flex";
+    };
+    document.getElementById('closeLogin').onclick = function() {
+      document.getElementById('loginModal').style.display="none";
+    };
+    document.getElementById('doLogin').onclick = function() {
+      let u = document.getElementById('username').value.trim();
+      let p = document.getElementById('password').value;
+      if(u=="admin" && p=="robotzade"){
+        isAdmin=true; currentUser="admin";
+        document.getElementById('userInfo').innerText="Administrator";
+        document.getElementById('loginModal').style.display="none";
+        document.getElementById('logoutBtn').style.display="inline-block";
+        renderProducts(document.querySelector('.categories button.active').dataset.cat);
+      }else if(u.length>0 && p.length>0){
+        isAdmin=false; currentUser=u;
+        document.getElementById('userInfo').innerText=u;
+        document.getElementById('loginModal').style.display="none";
+        document.getElementById('logoutBtn').style.display="inline-block";
+        renderProducts(document.querySelector('.categories button.active').dataset.cat);
+      }else{
+        document.getElementById('loginMsg').innerText="Yanlış istifadəçi adı/parol!";
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = function() {
+      isAdmin=false; currentUser="";
+      document.getElementById('userInfo').innerText="";
+      document.getElementById('logoutBtn').style.display="none";
+      renderProducts(document.querySelector('.categories button.active').dataset.cat);
+    };
+
+    document.getElementById('cartBtn').onclick = function() {
+      renderCart();
+      document.getElementById('cartModal').style.display="flex";
+    };
+    document.getElementById('closeCart').onclick = function() {
+      document.getElementById('cartModal').style.display="none";
+    }
+
+    function renderCart() {
+      let c = getCart();
+      let ci = document.getElementById('cartItems');
+      ci.innerHTML="";
+      let total = 0;
+      c.forEach(item=>{
+        let p = products.find(x=>x.id==item.id);
+        total += p.price * item.count;
+        let row=document.createElement('div');
+        row.className="cart-item";
+        row.innerHTML = `
+          <img src="${p.img}" alt="">
+          <span>${p.name}</span>
+          <span>${item.count} ədəd</span>
+          <span>${(p.price*item.count).toFixed(2)} AZN</span>
+          <span class="remove" data-id="${item.id}">x</span>
+        `;
+        ci.appendChild(row);
+      });
+      document.getElementById('cartSummary').innerText = "Cəmi: " + total.toFixed(2) + " AZN";
+      document.querySelectorAll('.remove').forEach(btn=>{
+        btn.onclick = function(){
+          let remId = btn.dataset.id;
+          let cart = getCart().filter(x=>x.id!=remId);
+          setCart(cart);
+          renderCart();
+        }
+      });
+    }
+
+    function updateCartCount(){
+      let c = getCart();
+      let ct=0;
+      c.forEach(item=>ct+=item.count);
+      document.getElementById('cart-count').innerText = ct;
+    }
+    updateCartCount();
+
+    window.addToCart = addToCart;
+
+    renderProducts();
+
+  </script>
+</body>
+</html>
